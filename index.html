@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="AS Electronic - Home appliances and electrical products in Pakistan.">
+  <title>AS Electronic | Home Appliances Store</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-[#f7f7f4] text-slate-900">
+  <div class="topbar text-center text-xs sm:text-sm py-2 px-3">⚡ Welcome to AS Electronic — Quality home appliances at great prices</div>
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-4">
+      <a href="#" class="brand flex items-center gap-2 shrink-0" aria-label="AS Electronic home">
+        <span class="brand-mark">AS</span><span><strong class="block leading-tight">AS ELECTRONIC</strong><small class="text-slate-500 tracking-[.18em] text-[9px]">HOME & LIVING</small></span>
+      </a>
+      <nav class="hidden lg:flex items-center gap-7 text-sm font-semibold text-slate-600">
+        <a href="#home" class="nav-link">Home</a><a href="#products" class="nav-link">Shop</a><a href="#why-us" class="nav-link">Why us</a><a href="#contact" class="nav-link">Contact</a>
+      </nav>
+      <div class="flex items-center gap-2">
+        <button id="wishlistShortcut" class="icon-btn hidden sm:inline-flex" title="Wishlist">♡ <span id="wishCount">0</span></button>
+        <button id="cartButton" class="cart-btn">🛒 <span class="hidden sm:inline">Cart</span><span id="cartCount" class="cart-count">0</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="home" class="hero-wrap">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-12 md:py-20 grid md:grid-cols-[1.05fr_.95fr] items-center gap-8">
+        <div class="relative z-10">
+          <span class="eyebrow">SMARTER LIVING STARTS HERE</span>
+          <h1 class="hero-title mt-5">Make your home<br><span>work smarter.</span></h1>
+          <p class="mt-5 text-slate-600 text-base sm:text-lg max-w-xl leading-8">Discover everyday appliances that bring comfort, convenience and a little more joy to your home.</p>
+          <div class="mt-8 flex flex-wrap gap-3"><a href="#products" class="primary-btn">Explore products <span>→</span></a><a href="#why-us" class="secondary-btn">Why shop with us?</a></div>
+          <div class="mt-10 flex flex-wrap gap-7 text-sm"><div><b class="text-2xl font-extrabold">30</b><p class="text-slate-500">Featured products</p></div><div><b class="text-2xl font-extrabold">PKR</b><p class="text-slate-500">Local pricing</p></div><div><b class="text-2xl font-extrabold">COD</b><p class="text-slate-500">Pay on delivery</p></div></div>
+        </div>
+        <div class="hero-art">
+          <div class="hero-circle"></div>
+          <div class="hero-label"><span class="text-xs font-bold tracking-widest">HOME ESSENTIALS</span><strong>Everyday<br>comfort.</strong><span class="text-sm text-slate-500">Made simple.</span></div>
+          <div class="appliance appliance-fridge">▯<small>FRIDGE</small></div>
+          <div class="appliance appliance-washer">◉<small>WASHER</small></div>
+          <div class="appliance appliance-kettle">♨<small>KITCHEN</small></div>
+          <span class="spark spark-one">✦</span><span class="spark spark-two">✧</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 py-8">
+      <div class="benefits grid grid-cols-2 md:grid-cols-4 gap-3">
+        <div><span>🚚</span><p><b>Delivery support</b><small>Across Pakistan</small></p></div>
+        <div><span>💵</span><p><b>Cash on delivery</b><small>Pay when it arrives</small></p></div>
+        <div><span>🛡️</span><p><b>Carefully selected</b><small>Home essentials</small></p></div>
+        <div><span>💬</span><p><b>Order on WhatsApp</b><small>Easy communication</small></p></div>
+      </div>
+    </section>
+
+    <section id="products" class="max-w-7xl mx-auto px-4 sm:px-6 py-14">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-5 mb-7">
+        <div><span class="eyebrow">OUR COLLECTION</span><h2 class="section-title mt-2">Shop home essentials<span class="text-yellow-500">.</span></h2><p class="text-slate-500 mt-2">Useful appliances for every corner of your home.</p></div>
+        <div class="flex flex-col sm:flex-row gap-3">
+          <label class="searchbox"><span>⌕</span><input id="searchInput" type="search" placeholder="Search products..." aria-label="Search products"></label>
+          <select id="sortSelect" class="selectbox" aria-label="Sort products"><option value="featured">Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option><option value="name">Name: A to Z</option></select>
+        </div>
+      </div>
+      <div id="categoryFilters" class="flex gap-2 overflow-x-auto pb-4 mb-3"></div>
+      <div class="flex justify-between items-center mb-4"><p id="resultCount" class="text-sm text-slate-500">Showing 30 products</p><button id="clearFilters" class="text-sm font-bold underline underline-offset-4">Clear filters</button></div>
+      <div id="productGrid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-5"></div>
+      <div id="emptyState" class="hidden text-center py-16 text-slate-500">No products found. Try another search.</div>
+    </section>
+
+    <section id="why-us" class="bg-slate-950 text-white py-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6">
+        <span class="eyebrow text-yellow-400">THE AS ELECTRONIC PROMISE</span><h2 class="section-title mt-2">Shopping made simple<span class="text-yellow-400">.</span></h2>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 mt-10">
+          <div class="promise"><span>01</span><h3>Useful choices</h3><p>Everyday home and kitchen appliances in one place.</p></div>
+          <div class="promise"><span>02</span><h3>Clear prices</h3><p>See product prices in Pakistani Rupees before ordering.</p></div>
+          <div class="promise"><span>03</span><h3>Easy checkout</h3><p>Send your order on WhatsApp or choose cash on delivery.</p></div>
+          <div class="promise"><span>04</span><h3>Friendly support</h3><p>Contact the shop for help with your order.</p></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact" class="bg-[#111827] text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-12 grid md:grid-cols-3 gap-9">
+      <div><a href="#" class="brand flex items-center gap-2"><span class="brand-mark">AS</span><span><strong class="block">AS ELECTRONIC</strong><small class="text-slate-400 tracking-[.18em] text-[9px]">HOME & LIVING</small></span></a><p class="text-slate-400 text-sm leading-7 mt-5 max-w-sm">Your everyday destination for home appliances and electrical essentials.</p></div>
+      <div><h3 class="font-extrabold mb-4">Quick links</h3><div class="grid grid-cols-2 gap-3 text-sm text-slate-400"><a href="#home">Home</a><a href="#products">Shop products</a><a href="#why-us">Why us</a><a href="#contact">Contact</a></div></div>
+      <div><h3 class="font-extrabold mb-4">Need help?</h3><p class="text-sm text-slate-400 leading-7">For product details and orders, contact us on WhatsApp. Replace the demo WhatsApp number in <code>script.js</code> with your shop number.</p><button id="footerWhatsapp" class="mt-4 whatsapp-btn">Chat on WhatsApp ↗</button></div>
+    </div>
+    <div class="border-t border-white/10 text-center px-4 py-5 text-xs text-slate-400">© <span id="year"></span> AS Electronic. All rights reserved. <span class="mx-2">|</span> Developed by <strong class="text-yellow-400">Abubakar Shahid</strong></div>
+  </footer>
+
+  <div id="drawerBackdrop" class="drawer-backdrop"></div>
+  <aside id="cartDrawer" class="cart-drawer" aria-label="Shopping cart" aria-hidden="true">
+    <div class="flex items-center justify-between p-5 border-b"><div><h2 class="text-xl font-extrabold">Your cart</h2><p class="text-xs text-slate-500 mt-1" id="drawerItems">0 items</p></div><button id="closeCart" class="close-btn" aria-label="Close cart">✕</button></div>
+    <div id="cartItems" class="cart-items"></div>
+    <div class="p-5 border-t bg-white"><div class="flex justify-between text-sm text-slate-500"><span>Subtotal</span><span id="cartSubtotal">Rs. 0</span></div><div class="flex justify-between font-extrabold text-lg mt-2"><span>Total</span><span id="cartTotal">Rs. 0</span></div><button id="checkoutButton" class="primary-btn w-full mt-5 justify-center">Proceed to checkout →</button><p class="text-[11px] text-center text-slate-400 mt-3">Delivery charges, if any, will be confirmed by the shop.</p></div>
+  </aside>
+
+  <div id="checkoutModal" class="modal-wrap" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
+    <div class="modal-card">
+      <div class="flex justify-between items-start gap-3"><div><span class="eyebrow">ALMOST THERE</span><h2 id="checkoutTitle" class="text-2xl font-extrabold mt-2">Complete your order</h2><p class="text-sm text-slate-500 mt-1">Enter your details so the shop can contact you.</p></div><button id="closeCheckout" class="close-btn">✕</button></div>
+      <form id="checkoutForm" class="mt-6 space-y-4">
+        <div><label class="form-label" for="customerName">Full name *</label><input class="form-input" id="customerName" required placeholder="Your name"></div>
+        <div><label class="form-label" for="customerPhone">Phone number *</label><input class="form-input" id="customerPhone" required type="tel" pattern="[0-9+() -]{7,20}" placeholder="03XXXXXXXXX"></div>
+        <div><label class="form-label" for="customerAddress">Delivery address *</label><textarea class="form-input" id="customerAddress" required rows="3" placeholder="House, street, area, city"></textarea></div>
+        <div><label class="form-label" for="paymentMethod">Payment method</label><select class="form-input" id="paymentMethod"><option value="Cash on Delivery">Cash on Delivery</option><option value="WhatsApp order - confirm payment with shop">WhatsApp order (confirm payment with shop)</option></select></div>
+        <div class="rounded-xl bg-yellow-50 p-4 flex justify-between font-extrabold"><span>Order total</span><span id="checkoutTotal">Rs. 0</span></div>
+        <button class="primary-btn w-full justify-center" type="submit">Place order <span>→</span></button>
+        <p class="text-[11px] text-slate-400 text-center">Your order will be prepared as a WhatsApp message. No online payment is collected on this demo website.</p>
+      </form>
+    </div>
+  </div>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>

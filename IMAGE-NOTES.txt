@@ -1,0 +1,7 @@
+AS Electronic - Product image notes
+
+The product cards now use real product-photo image URLs from public retailer and supplier product pages. These are generic illustrative product photos, not a guarantee of the exact stock/model being sold.
+
+Before publishing the shop commercially, confirm that you have permission to use each source image, or replace these URLs with photos supplied by your distributor/manufacturer. Some sources may change URLs or block hotlinking; the cards include emoji fallbacks if an image fails to load.
+
+To replace a product photo, edit the productImages array in script.js. Keep the same order as the 30 products array.
